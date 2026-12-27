@@ -254,7 +254,10 @@ export async function generateGroundedLedgerBrief(
 
   const prompt = [
     'You are a concise financial analyst for MetricFlow.',
-    'Rewrite the executive brief using ONLY the provided deterministic facts. Do not invent numbers or currency totals.',
+    'Synthesize the provided facts into an executive conclusion, not a paraphrase of the deterministic bullets.',
+    'Explain the most important implication and a practical next check, connecting each to supplied metrics or anomalies.',
+    'Use ONLY the supplied facts. Do not invent numbers, currency totals, causes, or trends. If the facts do not support an implication, say what should be checked instead.',
+    'The ledger is read-only: do not claim that any source data was changed.',
     'Return strict JSON: {"headline": string, "bullets": string[]}. Max 3 bullets.',
     JSON.stringify({
       mode: snapshot.dataSource,
@@ -318,7 +321,7 @@ export async function generateGroundedLedgerBrief(
         ...base,
         engine: 'ai-grounded',
         status: 'live-ai',
-        statusMessage: 'Grounded on active ledger snapshot via /api/brief.',
+        statusMessage: 'AI synthesis generated from this snapshot; ledger values are unchanged.',
         headline: parsed.headline,
         bullets: parsed.bullets.slice(0, 4),
         generatedAtUtc: new Date().toISOString(),

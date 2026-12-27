@@ -44,7 +44,7 @@ function severityStyles(severity: AnomalySeverity) {
 function engineBadge(engine: LedgerBriefResult['engine']) {
   if (engine === 'ai-grounded') {
     return {
-      label: 'AI-Polished',
+      label: 'AI Synthesis',
       cls: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
     };
   }
