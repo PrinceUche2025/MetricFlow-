@@ -1,9 +1,47 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { BarChart3, Home, Menu, ReceiptText, X } from 'lucide-react';
+import { BarChart3, Home, Menu, Moon, ReceiptText, Sun, X } from 'lucide-react';
 
 interface AppShellProps {
   children: ReactNode;
+}
+
+type Theme = 'light' | 'dark';
+
+function getStoredTheme(): Theme {
+  try {
+    return window.localStorage.getItem('metricflow-theme') === 'light'
+      ? 'light'
+      : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function ThemeToggle({
+  theme,
+  onToggle,
+  compact = false,
+}: {
+  theme: Theme;
+  onToggle: () => void;
+  compact?: boolean;
+}) {
+  const Icon = theme === 'dark' ? Sun : Moon;
+  const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-label={label}
+      title={label}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-slate-800 text-slate-300 transition hover:bg-slate-800 hover:text-slate-100 ${compact ? 'h-9 w-9' : 'w-full px-3 py-2 text-sm font-medium'}`}
+    >
+      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {!compact && <span>{label}</span>}
+    </button>
+  );
 }
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
@@ -13,14 +51,29 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
       : 'text-slate-400 hover:bg-slate-900 hover:text-slate-100 border border-transparent'
   }`;
 
-function NavContent({ onNavigate }: { onNavigate?: () => void }) {
+function NavContent({
+  onNavigate,
+  theme,
+  onToggleTheme,
+}: {
+  onNavigate?: () => void;
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
   return (
     <>
-      <div className="px-1">
+      <div className="relative px-1">
         <p className="text-xs uppercase tracking-widest text-emerald-400 font-semibold">
           MetricFlow
         </p>
         <p className="text-xs text-slate-500 mt-0.5">B2B Analytics</p>
+        <div className="absolute right-0 top-0">
+          <ThemeToggle
+            compact
+            theme={theme}
+            onToggle={onToggleTheme}
+          />
+        </div>
       </div>
 
       <nav className="flex flex-col gap-1.5" aria-label="Primary navigation">
@@ -48,7 +101,17 @@ function NavContent({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AppShell({ children }: AppShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getStoredTheme);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem('metricflow-theme', theme);
+    } catch {
+      // Keep the theme active for this session if storage is unavailable.
+    }
+  }, [theme]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -103,14 +166,21 @@ export function AppShell({ children }: AppShellProps) {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <NavContent onNavigate={() => setMobileOpen(false)} />
+            <NavContent
+              onNavigate={() => setMobileOpen(false)}
+              theme={theme}
+              onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+            />
           </aside>
         </div>
       )}
 
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-60 lg:shrink-0 lg:flex-col lg:gap-6 lg:border-r lg:border-slate-800/80 lg:bg-slate-950/90 lg:p-4">
-        <NavContent />
+        <NavContent
+          theme={theme}
+          onToggleTheme={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+        />
       </aside>
 
       <main className="flex-1 min-w-0 w-full p-4 sm:p-6 lg:p-8">

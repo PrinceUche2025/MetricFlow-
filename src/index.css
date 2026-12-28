@@ -4,3 +4,33 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
+:root {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-slate-50: #0b2023;
+  --color-slate-100: #122a2d;
+  --color-slate-200: #203a3d;
+  --color-slate-300: #304d50;
+  --color-slate-400: #456165;
+  --color-slate-500: #60797c;
+  --color-slate-600: #7c9294;
+  --color-slate-700: #b4c5c2;
+  --color-slate-800: #cbd8d5;
+  --color-slate-900: #f0f4f2;
+  --color-slate-950: #e0e9e7;
+  --color-emerald-200: #075b48;
+  --color-emerald-300: #087354;
+  --color-emerald-400: #087c5d;
+  --color-emerald-500: #087557;
+  --color-emerald-600: #06634a;
+  --color-emerald-700: #bce7d7;
+  --color-emerald-800: #d9f1e7;
+  --color-emerald-900: #eaf8f1;
+  --color-emerald-950: #f3fbf7;
+  --color-amber-200: #92400e;
+  --color-rose-200: #9f1239;
+}

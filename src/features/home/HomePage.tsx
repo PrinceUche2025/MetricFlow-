@@ -90,8 +90,8 @@ export function HomePage() {
           style={{ animationDelay: '-3.2s' }}
         />
 
-        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 space-y-6 lg:col-span-7">
+        <div className="relative grid grid-cols-1 items-center gap-10 xl:grid-cols-12">
+          <div className="min-w-0 space-y-6 xl:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium tracking-wide text-emerald-300">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>MetricFlow · Analytical Architecture</span>
@@ -141,7 +141,7 @@ export function HomePage() {
           </div>
 
           {/* Kinetic Signal Stage — abstract choreography, no real metrics */}
-          <div className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 xl:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 backdrop-blur-md">
               <div
                 aria-hidden="true"
